@@ -1,0 +1,486 @@
+/* Embedded Time Spent Tracking Card */
+.time-spent-mini-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.time-label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.time-value {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+    background-color: #cbd5e1;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* Ensure Completed Pills Look Great */
+.status-pill.completed {
+    background-color: #dcfce7;
+    color: #166534;
+}
+.status-pill.active {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* --- Page Layout Adjustments --- */
+.dashboard-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.queue-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 24px 0 16px 0;
+}
+
+.flash-alert {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+/* --- Floating Action Button --- */
+.floating-add-btn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background-color: #2563eb;
+    color: #ffffff;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.floating-add-btn span {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.floating-add-btn:hover {
+    background-color: #1d4ed8;
+    transform: scale(1.05);
+}
+
+.empty-state {
+    text-align: center;
+    background-color: #ffffff;
+    padding: 48px 16px;
+    border-radius: 12px;
+    border: 2px dashed #e2e8f0;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.empty-state .sub-text {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+/* --- Embedded Time Spent Tracking Card Custom Overrides --- */
+.time-spent-mini-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.time-label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.time-value {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+    background-color: #cbd5e1;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* --- Dynamic Queue Status Pill Custom Overrides --- */
+.status-pill.completed {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-pill.active {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* --- Global Reset & Navigation Rules --- */
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Clear, modern nav bar styling */
+nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #475569;
+    font-weight: 500;
+    font-size: 14px;
+    margin-left: 16px;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #2563eb;
+}
+
+nav .brand-link {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-left: 0;
+}
+
+/* --- Login Form Component Rules --- */
+.login-wrapper {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 0 16px;
+}
+
+.login-card {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.login-card h2 {
+    margin: 0 0 24px 0;
+    font-size: 22px;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.login-submit-btn {
+    width: 100%;
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.login-submit-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.login-flash {
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.login-footer {
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 16px;
+}
+
+/* --- Dashboard Container Wrapper Alignment --- */
+.dashboard-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+/* --- Smaller, Compact Stats Banner Layout --- */
+.stats-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;             /* Reduced from 16px */
+    margin-bottom: 16px;   /* Reduced from 24px */
+}
+
+@media(min-width: 640px) {
+    .stats-container { grid-template-columns: 1fr 1fr; }
+}
+
+.stat-card {
+    padding: 12px 16px;    /* Much more compact padding (was 20px) */
+    border-radius: 8px;    /* Cleaner, tighter corner radius */
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.15s ease;
+    cursor: pointer;
+    display: block;
+}
+
+/* Tightened up title headings inside the metric cards */
+.stat-card h3 {
+    margin: 0 0 2px 0;     /* Kept it incredibly close to the number */
+    font-size: 11px;       /* Made the text slightly smaller */
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+/* Scaled down metric total digits */
+.stat-number-display {
+    display: block;
+    font-size: 24px;       /* Scaled down from 36px to keep it tight and clean */
+    font-weight: 800;
+    color: #ffffff !important; 
+    line-height: 1.2;
+}
+
+/* --- Active state border matching the new tighter design --- */
+.active-view-ring {
+    box-shadow: 0 0 0 3px #0f172a !important; /* Slightly thinner ring matching the smaller layout */
+}
+
+.blue-card { background-color: #2563eb; }
+.green-card { background-color: #16a34a; }
+
+.queue-header h2 { font-size: 20px; color: #0f172a; margin: 32px 0 16px 0; }
+
+/* --- Responsive Queue Grid & Job Cards --- */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media(min-width: 640px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+}
+
+.job-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.job-card.completed { opacity: 0.75; background-color: #f8fafc; }
+.job-header { display: flex; justify-content: space-between; align-items: start; }
+.site-name { margin: 0; font-size: 18px; color: #1e3a8a; }
+.job-address { margin: 4px 0 12px 0; font-size: 13px; color: #64748b; }
+.job-description { margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.5; }
+
+/* --- Embedded Time Tracker Inside Card --- */
+.time-spent-mini-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.time-label { font-size: 13px; color: #64748b; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.time-value { font-family: monospace; font-size: 14px; font-weight: 700; color: #1e293b; background-color: #cbd5e1; padding: 2px 8px; border-radius: 4px; }
+
+/* --- Pills and Footer Actions --- */
+.status-pill { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
+.status-pill.completed { background-color: #dcfce7; color: #166534; }
+.status-pill.active { background-color: #fef3c7; color: #92400e; }
+
+.job-footer { display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+     font-size: 12px;
+      border-top: 1px solid #edf2f7;
+      padding-top: 12px; margin-top: 8px;
+     }
+
+.job-ref { color: #94a3b8; }
+.job-actions a { text-decoration: none; font-weight: 500; margin-left: 10px; }
+.toggle-btn { color: #475569; }
+.edit-btn { color: #2563eb; font-weight: 700; }
+
+/* --- Floating Add Button --- */
+.floating-add-btn {
+    position: fixed; bottom: 24px; right: 24px; background: #2563eb; color: #fff;
+    width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; text-decoration: none; font-size: 24px; box-shadow: 0 4px 10px rgba(37,99,235,0.4);
+}
+
+/* --- Edit Job Card Page Styling Enhancements --- */
+.edit-page-width {
+    max-width: 550px !important;
+}
+
+.edit-card-border {
+    border-top: 4px solid #2563eb; /* Top branding bar accent color */
+}
+
+.edit-header-title {
+    color: #1e3a8a !important; /* Deep corporate job card header blue */
+    font-weight: 800;
+    margin-bottom: 20px !important;
+}
+
+/* Styled Dropdown Selection Menu */
+.form-select-control {
+    width: 100%;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1e293b;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-select-control:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Styled Note Textarea Panel */
+.form-textarea-control {
+    width: 100%;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1e293b;
+    background-color: #ffffff;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-textarea-control:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Footer Action Alignment Rows */
+.form-actions-divider-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.form-cancel-text-btn {
+    text-decoration: none;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.15s ease;
+}
+
+.form-cancel-text-btn:hover {
+    color: #dc2626; /* Flashes bright red warning color on hover intent */
+}
+
+.inline-save-btn {
+    margin: 0 !important;
+    width: auto !important;
+    padding: 10px 24px !important;
+}

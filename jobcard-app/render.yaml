@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: jobcard-pro
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app
+    disk:
+      name: jobcard-data
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Job Card #{{ job.id }}{% endblock %}
+
+{% block content %}
+<div class="login-wrapper edit-page-width"> 
+    <div class="login-card edit-card-border">
+        <h2 class="edit-header-title">Edit Job Card #{{ job.id }}</h2>
+        
+        <form method="POST" action="{{ url_for('edit_job', job_id=job.id) }}">
+            
+            <div class="form-group">
+                <label for="site_name">Site / Client Name</label>
+                <input type="text" id="site_name" name="site_name" value="{{ job.site_name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Site Address</label>
+                <input type="text" id="address" name="address" value="{{ job.address or '' }}" placeholder="Enter job site location">
+            </div>
+
+            <div class="form-group">
+                <label for="status">Operational Status</label>
+                <select id="status" name="status" class="form-select-control">
+                    <option value="Active" {% if job.status == 'Active' %}selected{% endif %}>Active / In Progress</option>
+                    <option value="Completed" {% if job.status == 'Completed' %}selected{% endif %}>Completed / Resolved</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Scope of Work / Material Notes</label>
+                <textarea id="description" name="description" rows="5" class="form-textarea-control" placeholder="Log technical findings, wired inputs, or material assets utilized...">{{ job.description or '' }}</textarea>
+            </div>
+
+            <div class="form-actions-divider-row">
+                <a href="{{ url_for('dashboard') }}" class="form-cancel-text-btn">Cancel</a>
+                <button type="submit" class="login-submit-btn inline-save-btn">Save Changes</button>
+            </div>
+            
+        </form>
+    </div>
+    <div class="login-footer">
+        JobCard Pro Control Panel
+    </div>
+</div>
+{% endblock %}

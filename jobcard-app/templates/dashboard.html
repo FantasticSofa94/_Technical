@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-container">
+    
+    <a href="{{ url_for('dashboard', filter='active') }}" 
+       class="stat-card blue-card {% if current_filter == 'active' %}active-view-ring{% endif %}" 
+       style="text-decoration: none;">
+        <h3>Jobs Active</h3>
+        <span class="stat-number-display">{{ active_count }}</span>
+    </a>
+
+    <a href="{{ url_for('dashboard', filter='completed') }}" 
+       class="stat-card green-card {% if current_filter == 'completed' %}active-view-ring{% endif %}" 
+       style="text-decoration: none;">
+        <h3>Completed Today</h3>
+        <span class="stat-number-display">{{ completed_count }}</span>
+    </a>
+
+</div>
+
+{% if current_filter %}
+<div style="margin-bottom: 16px; font-size: 13px;">
+    <span style="color: #64748b; font-weight: 500;">Filtering by status.</span>
+    <a href="{{ url_for('dashboard') }}" style="color: #2563eb; font-weight: 700; text-decoration: none; margin-left: 6px;">
+        Show All Cards ↺</a>
+</div>
+{% endif %}
+
+    <div class="queue-header">
+        <h2>My Current Queue</h2>
+    </div>
+
+    {% if jobs %}
+        <div class="grid">
+            {% for job in jobs %}
+                <div class="job-card {% if job.status == 'Completed' %}completed{% endif %}">
+                    <div>
+                        <div class="job-header">
+                            <h3 class="site-name">{{ job.site_name }}</h3>
+                            <span class="status-pill {% if job.status == 'Completed' %}completed{% else %}active{% endif %}">
+                                {{ job.status }}
+                            </span>
+                        </div>
+                        <p class="job-address">
+                             {{ job.address or 'No location coordinates logged' }}
+                        </p>
+                        <p class="job-description">
+                            {{ job.description or 'No diagnostic notes captured yet.' }}
+                        </p>
+                    </div>
+
+                    <div class="time-spent-mini-card">
+                        <div class="time-label">
+                            <span>⏱️</span> Total Time Logged:
+                        </div>
+                        <div class="time-value">{{ job.time_spent }}</div>
+                    </div>
+                    
+                    <div class="job-footer">
+                        <span class="job-ref">Ref: #JOB-{{ job.id }}</span>
+                        <div class="job-actions">
+                            <a href="{{ url_for('toggle_status', job_id=job.id) }}" class="action-btn toggle-btn">
+                                {% if job.status == 'Active' %}Mark Complete{% else %}Re-open{% endif %}
+                            </a>
+                            <a href="{{ url_for('edit_job', job_id=job.id) }}" class="action-btn edit-btn">
+                                Edit Details →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Your work queue is completely clear.</p>
+            <p class="sub-text">Tap the plus button below to log your active service call-out.</p>
+        </div>
+    {% endif %}
+
+    <a href="{{ url_for('new_job') }}" class="floating-add-btn">
+        <span>+</span>
+    </a>
+
+</div>
+{% endblock %}

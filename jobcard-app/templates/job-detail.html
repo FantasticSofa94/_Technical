@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Job #{{ job.id }}{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="bg-white p-4 rounded-lg shadow-sm mb-4">
+        <h2 class="text-2xl font-bold text-blue-800">Job #{{ job.id }}</h2>
+        <p class="text-gray-600 font-semibold">{{ job.site_name }}</p>
+        <p class="text-sm text-gray-500">{{ job.address }}</p>
+    </div>
+
+    <form action="/save_job" method="POST" enctype="multipart/form-data">
+        <div class="bg-white p-4 rounded-lg shadow-sm mb-4">
+            <h3 class="font-bold mb-2">Work Performed</h3>
+            <textarea name="description" class="w-full p-2 border rounded" rows="3" 
+            placeholder="Describe the fix..."></textarea>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow-sm mb-4">
+            <h3 class="font-bold mb-2">Materials Used</h3>
+            <div id="materials-list" class="space-y-2">
+                <input type="text" name="material[]" class="w-full p-2 border rounded" 
+                placeholder="Item Name (e.g. RG59 Cable)">
+            </div>
+            <button type="button" class="mt-2 text-sm text-blue-600">+ Add another item</button>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow-sm mb-4">
+            <h3 class="font-bold mb-2">Client Signature</h3>
+            <canvas id="signature-pad" class="w-full border-2 border-dashed rounded h-32"></canvas>
+            <input type="hidden" name="signature_data" id="signature_data">
+            <button type="button" onclick="clearPad()" class="text-xs text-red-500 mt-1">Clear Signature
+                
+            </button>
+        </div>
+
+        <button type="submit" class="w-full bg-green-600 text-white font-bold py-4 rounded-lg text-lg">
+            Complete Job & Sync
+        </button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Simple script to clear the canvas
+    const canvas = document.getElementById('signature-pad');
+    function clearPad() {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    // You'll add your signature capture logic in static/js/signature.js
+</script>
+{% endblock %}
