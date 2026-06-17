@@ -10,15 +10,22 @@ import os
 from flask import Flask
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'dev-security-key-12345' 
+# Fallback security key if not set in the environment variables
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-security-key-12345') 
 
-# If running on Render, use the persistent /data mount path. Otherwise, fall back to local testing.
-if os.path.exists('/data'):
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////data/jobcard.db'
+# Production: Connects to the free Render PostgreSQL database database
+# Local: Automatically drops back to your testing jobcard.db
+DATABASE_URL = os.environ.get('DATABASE_URL')
+if DATABASE_URL:
+    # Modern SQLAlchemy requires 'postgresql://' instead of 'postgres://'
+    if DATABASE_URL.startswith("postgres://"):
+        DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+    app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL
 else:
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///jobcard.db'
 
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+db = SQLAlchemy(app)
 
 db.init_app(app)
 login_manager = LoginManager()
