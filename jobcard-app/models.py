@@ -33,6 +33,7 @@ class Jobcard(db.Model):
     
     # Relationships
     materials = db.relationship('Material', backref='job', lazy=True)
+    signature_data = db.Column(db.Text, nullable=True)
 
     @property
     def time_spent(self):

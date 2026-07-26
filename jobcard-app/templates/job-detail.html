@@ -11,6 +11,8 @@
     </div>
 
     <form action="/save_job" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="job_id" value="{{ job.id }}">
+
         <div class="bg-white p-4 rounded-lg shadow-sm mb-4">
             <h3 class="font-bold mb-2">Work Performed</h3>
             <textarea name="description" class="w-full p-2 border rounded" rows="3" 
@@ -28,11 +30,9 @@
 
         <div class="bg-white p-4 rounded-lg shadow-sm mb-4">
             <h3 class="font-bold mb-2">Client Signature</h3>
-            <canvas id="signature-pad" class="w-full border-2 border-dashed rounded h-32"></canvas>
+            <canvas id="signature-pad" class="w-full border-2 border-dashed rounded h-32 cursor-crosshair"></canvas>
             <input type="hidden" name="signature_data" id="signature_data">
-            <button type="button" onclick="clearPad()" class="text-xs text-red-500 mt-1">Clear Signature
-                
-            </button>
+            <button type="button" id="clear-signature" class="text-xs text-red-500 mt-1">Clear Signature</button>
         </div>
 
         <button type="submit" class="w-full bg-green-600 text-white font-bold py-4 rounded-lg text-lg">
@@ -43,13 +43,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script>
-    // Simple script to clear the canvas
-    const canvas = document.getElementById('signature-pad');
-    function clearPad() {
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-    // You'll add your signature capture logic in static/js/signature.js
-</script>
+<script src="{{ url_for('static', filename='js/signature.js') }}"></script>
 {% endblock %}
